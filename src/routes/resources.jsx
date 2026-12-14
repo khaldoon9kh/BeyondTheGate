@@ -1,16 +1,9 @@
 import { Link, useSearchParams } from "react-router";
 import { useHead } from "@/lib/head";
-import { countries, getCountry } from "@/content/countries";
-import { filterResources, resources } from "@/content/resources";
+import { filterResources, tf, useCountries, useResources } from "@/content/site";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ResourceCard } from "@/components/site/ResourceCard";
 import { cn } from "@/lib/utils";
-
-function validateSearch(s) {
-  return typeof s["country"] === "string" && getCountry(s["country"])
-    ? { country: s["country"] }
-    : {};
-}
 
 const HEAD = {
   meta: [
@@ -30,21 +23,19 @@ const HEAD = {
 export default function Resources() {
   useHead(HEAD);
   const [searchParams] = useSearchParams();
-  const { country } = validateSearch(Object.fromEntries(searchParams));
-  const active = country ?? "all";
-  const list = filterResources(resources, active);
+  const page = useResources();
+  const countries = useCountries();
+  const requested = searchParams.get("country");
+  const active = countries.some((c) => c.slug === requested) ? requested : "all";
+  const list = filterResources(page.items, active);
   const filters = [
-    { slug: "all", name: "All countries" },
-    ...countries.map((c) => ({ slug: c.slug, name: c.name })),
+    { slug: "all", name: page.allCountries, field: tf(page, "allCountries") },
+    ...countries.map((c) => ({ slug: c.slug, name: c.name, field: tf(c, "name") })),
   ];
 
   return (
     <>
-      <PageHeader
-        eyebrow="Resources"
-        title="Evidence and guidance"
-        intro="Reports, briefs and guides from each country."
-      />
+      <PageHeader content={page.header} />
       <section className="container-page py-10">
         <div role="group" aria-label="Filter by country" className="flex flex-wrap gap-2">
           {filters.map((f) => (
@@ -59,7 +50,7 @@ export default function Resources() {
                   : "bg-card hover:border-primary",
               )}
             >
-              {f.name}
+              <span data-tina-field={f.field}>{f.name}</span>
             </Link>
           ))}
         </div>

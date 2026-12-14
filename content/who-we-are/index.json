@@ -1,0 +1,45 @@
+{
+  "header": {
+    "eyebrow": "About us",
+    "title": "Who we are",
+    "intro": "Beyond the Gate is a Global Rights Compliance initiative, run with local trade unions and labour rights organisations."
+  },
+  "grc": {
+    "title": "Global Rights Compliance",
+    "body": "Global Rights Compliance runs Beyond the Gate, trains the labour monitors who work at Worker Centres, and provides MyVox, the tool used to record workers' concerns with their consent.",
+    "link": "Visit the GRC website"
+  },
+  "team": {
+    "title": "Our team",
+    "members": [
+      {
+        "name": "",
+        "role": "",
+        "bio": "",
+        "photo": ""
+      },
+      {
+        "name": "",
+        "role": "",
+        "bio": "",
+        "photo": ""
+      },
+      {
+        "name": "",
+        "role": "",
+        "bio": "",
+        "photo": ""
+      },
+      {
+        "name": "",
+        "role": "",
+        "bio": "",
+        "photo": ""
+      }
+    ]
+  },
+  "buttons": {
+    "howItWorks": "How it works",
+    "partners": "Our partners"
+  }
+}

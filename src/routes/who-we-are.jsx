@@ -1,8 +1,10 @@
 import { Link } from "react-router";
 import { ArrowRight, ExternalLink, User } from "lucide-react";
 import { useHead } from "@/lib/head";
-import { team } from "@/content/team";
-import { GRC_WEBSITE } from "@/content/navigation";
+import { GRC_WEBSITE } from "@/content/links";
+import { asset, tf, usePageContent } from "@/content/site";
+import { WhoWeAreDocument } from "../../tina/__generated__/types";
+import json from "../../content/who-we-are/index.json";
 import { PageHeader } from "@/components/site/PageHeader";
 import { GrcLogo } from "@/components/site/GrcLogo";
 
@@ -24,13 +26,10 @@ const HEAD = {
 
 export default function WhoWeAre() {
   useHead(HEAD);
+  const { header, grc, team, buttons } = usePageContent(WhoWeAreDocument, "whoWeAre", json);
   return (
     <>
-      <PageHeader
-        eyebrow="About us"
-        title="Who we are"
-        intro="Beyond the Gate is a Global Rights Compliance initiative, run with local trade unions and labour rights organisations."
-      />
+      <PageHeader content={header} />
 
       {/* GRC */}
       <section className="container-page py-12">
@@ -39,11 +38,11 @@ export default function WhoWeAre() {
             <GrcLogo variant="light" className="h-12" />
           </span>
           <div>
-            <h2 className="text-h3">Global Rights Compliance</h2>
-            <p className="mt-2 text-muted-foreground">
-              Global Rights Compliance runs Beyond the Gate, trains the labour monitors who work at
-              Worker Centres, and provides MyVox, the tool used to record workers' concerns with
-              their consent.
+            <h2 className="text-h3" data-tina-field={tf(grc, "title")}>
+              {grc.title}
+            </h2>
+            <p className="mt-2 text-muted-foreground" data-tina-field={tf(grc, "body")}>
+              {grc.body}
             </p>
             <a
               href={GRC_WEBSITE}
@@ -51,7 +50,8 @@ export default function WhoWeAre() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-1 font-semibold underline underline-offset-4"
             >
-              Visit the GRC website <ExternalLink className="size-4" aria-hidden />
+              <span data-tina-field={tf(grc, "link")}>{grc.link}</span>{" "}
+              <ExternalLink className="size-4" aria-hidden />
             </a>
           </div>
         </div>
@@ -59,11 +59,13 @@ export default function WhoWeAre() {
 
       {/* Team */}
       <section className="container-page py-6">
-        <h2 className="text-h2">Our team</h2>
+        <h2 className="text-h2" data-tina-field={tf(team, "title")}>
+          {team.title}
+        </h2>
         <div className="stitch my-5" />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((m, i) => (
-            <TeamCard key={m.name || i} member={m} />
+          {team.members.map((m, i) => (
+            <TeamCard key={i} member={m} />
           ))}
         </ul>
       </section>
@@ -72,10 +74,15 @@ export default function WhoWeAre() {
       <section className="container-page py-12">
         <div className="flex flex-wrap gap-3">
           <Link to="/how-it-works" className="btn btn-primary">
-            How it works <ArrowRight className="size-4 rtl:rotate-180" />
+            <span data-tina-field={tf(buttons, "howItWorks")}>{buttons.howItWorks}</span>{" "}
+            <ArrowRight className="size-4 rtl:rotate-180" />
           </Link>
-          <Link to="/partners" className="btn btn-outline">
-            Our partners
+          <Link
+            to="/partners"
+            className="btn btn-outline"
+            data-tina-field={tf(buttons, "partners")}
+          >
+            {buttons.partners}
           </Link>
         </div>
       </section>
@@ -88,8 +95,9 @@ function TeamCard({ member: m }) {
     <li className="card-surface flex flex-col p-5">
       {m.photo ? (
         <img
-          src={m.photo}
+          src={asset(m.photo)}
           alt=""
+          data-tina-field={tf(m, "photo")}
           className="size-24 rounded-full object-cover"
           width={96}
           height={96}
@@ -97,24 +105,26 @@ function TeamCard({ member: m }) {
       ) : (
         <span
           aria-hidden
+          data-tina-field={tf(m, "photo")}
           className="grid size-24 place-items-center rounded-full border-2 border-dashed text-muted-foreground"
         >
           <User className="size-10" />
         </span>
       )}
       <h3
+        data-tina-field={tf(m, "name")}
         className={
           m.name ? "mt-4 text-lg font-bold" : "mt-4 text-lg font-bold text-muted-foreground"
         }
       >
         {m.name || "[Name]"}
       </h3>
-      <p className="text-sm font-semibold text-ink-soft">{m.role || "[Role]"}</p>
-      {m.bio ? (
-        <p className="mt-2 text-sm text-muted-foreground">{m.bio}</p>
-      ) : (
-        <p className="mt-2 text-sm text-muted-foreground">[Short bio]</p>
-      )}
+      <p className="text-sm font-semibold text-ink-soft" data-tina-field={tf(m, "role")}>
+        {m.role || "[Role]"}
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground" data-tina-field={tf(m, "bio")}>
+        {m.bio || "[Short bio]"}
+      </p>
     </li>
   );
 }

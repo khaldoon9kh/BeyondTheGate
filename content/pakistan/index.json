@@ -1,0 +1,88 @@
+{
+  "slug": "pakistan",
+  "language": "ur",
+  "name": "Pakistan",
+  "nativeName": "پاکستان",
+  "outline": "/uploads/illustrations/pakistan-outline.svg",
+  "summary": "Community-based centres across Karachi, Lahore and Faisalabad.",
+  "context": "Pakistan's garment and textile sector employs millions of workers, many without written contracts, union representation or access to social security. Beyond the Gate was built and tested here, with trained labour monitors working from community-based Worker Centres to help workers understand their rights, document concerns and reach remedy.",
+  "resourcesButton": "Pakistan resources",
+  "figuresTitle": "Key figures",
+  "asOf": "As of",
+  "figures": [
+    {
+      "value": "22",
+      "label": "Worker Centres in Karachi, Lahore and Faisalabad"
+    },
+    {
+      "value": "7,517",
+      "label": "Complaints recorded"
+    },
+    {
+      "value": "16,414",
+      "label": "Alleged labour rights violations documented"
+    }
+  ],
+  "figuresAsOf": "30 June 2026",
+  "dashboardTitle": "MyVox data dashboard",
+  "centresHeading": "22 Worker Centres",
+  "centresSummary": "Worker Centres in garment and textile hubs across Karachi, Lahore and Faisalabad.",
+  "regions": ["Karachi", "Lahore", "Faisalabad"],
+  "partnersTitle": "Partners",
+  "partners": [
+    {
+      "name": "PILER",
+      "description": "Pakistan Institute of Labour Education and Research.",
+      "website": "",
+      "contact": ""
+    },
+    {
+      "name": "LEF",
+      "description": "Labour Education Foundation.",
+      "website": "",
+      "contact": ""
+    },
+    {
+      "name": "NTUF",
+      "description": "National Trade Union Federation.",
+      "website": "",
+      "contact": ""
+    },
+    {
+      "name": "HBWWF",
+      "description": "Home-Based Women Workers Federation.",
+      "website": "",
+      "contact": ""
+    }
+  ],
+  "remedyTitle": "Local remedy pathways",
+  "remedyIntro": "Labour monitors refer each concern to the route most likely to deliver remedy under Pakistan's laws.",
+  "remedyPathways": [
+    {
+      "name": "Workplace grievance mechanisms",
+      "description": "Raising the issue directly with the employer, with support from the labour monitor."
+    },
+    {
+      "name": "Labour departments and inspection",
+      "description": "Referral to provincial labour departments in Sindh and Punjab."
+    },
+    {
+      "name": "Labour courts and legal aid",
+      "description": "Legal support to bring claims before labour courts where needed."
+    },
+    {
+      "name": "Social security and EOBI",
+      "description": "Help registering with and claiming from social security institutions."
+    }
+  ],
+  "resourcesTitle": "Pakistan resources",
+  "brandsLink": "Engaging in Pakistan as a brand or buyer",
+  "homeCardLink": "Explore Pakistan",
+  "partnersPageLink": "Beyond the Gate in Pakistan",
+  "brandsEngage": [
+    "Receive evidence briefs on your sourcing regions",
+    "Join the six-monthly brand roundtables",
+    "Respond to cases shared with worker consent, and support remediation"
+  ],
+  "brandsAboutLink": "About Pakistan"
+}

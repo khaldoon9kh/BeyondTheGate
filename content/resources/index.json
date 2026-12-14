@@ -1,0 +1,77 @@
+{
+  "header": {
+    "eyebrow": "Resources",
+    "title": "Evidence and guidance",
+    "intro": "Reports, briefs and guides from each country."
+  },
+  "allCountries": "All countries",
+  "comingSoonImage": "/uploads/illustrations/needle.svg",
+  "items": [
+    {
+      "id": "kh-routes-to-remedy",
+      "country": "cambodia",
+      "status": "coming-soon",
+      "to": "",
+      "title": "Routes to Remedy Guide",
+      "type": "Guide",
+      "description": "A practical guide to the remedy pathways available to garment workers in Cambodia.",
+      "href": "",
+      "linkLabel": ""
+    },
+    {
+      "id": "kh-evidence-briefs",
+      "country": "cambodia",
+      "status": "coming-soon",
+      "to": "",
+      "title": "Evidence briefs",
+      "type": "Evidence brief",
+      "description": "Short briefs drawing on anonymised, aggregated data from Worker Centres.",
+      "href": "",
+      "linkLabel": ""
+    },
+    {
+      "id": "kh-foa-report",
+      "country": "cambodia",
+      "status": "coming-soon",
+      "to": "",
+      "title": "Freedom of association report",
+      "type": "Report",
+      "description": "An assessment of freedom of association in Cambodia's garment sector.",
+      "href": "",
+      "linkLabel": ""
+    },
+    {
+      "id": "pk-routes-to-remedy",
+      "country": "pakistan",
+      "status": "available",
+      "to": "",
+      "title": "Routes to Remedy",
+      "type": "Report",
+      "description": "Global Rights Compliance report on the remedy pathways available to garment workers in Pakistan.",
+      "href": "https://globalrightscompliance.org/wp-content/uploads/2026/10/GRC-Report-Digital-Artwork.pdf",
+      "linkLabel": "Download PDF"
+    },
+    {
+      "id": "pk-cbm-report",
+      "country": "pakistan",
+      "status": "available",
+      "to": "",
+      "title": "Community-based monitoring report",
+      "type": "Report",
+      "description": "Findings from community-based monitoring in Pakistan, published September 2026.",
+      "href": "",
+      "linkLabel": "Download PDF"
+    },
+    {
+      "id": "pk-dashboard",
+      "country": "pakistan",
+      "status": "available",
+      "to": "/dashboard",
+      "title": "Data dashboard",
+      "type": "Dashboard",
+      "description": "Data from Worker Centres in Pakistan.",
+      "href": "",
+      "linkLabel": "View dashboard"
+    }
+  ]
+}

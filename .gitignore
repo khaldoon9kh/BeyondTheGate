@@ -21,3 +21,7 @@ dist
 *.njsproj
 *.sln
 *.sw?
+
+# TinaCMS (generated at build time)
+tina/__generated__
+public/admin

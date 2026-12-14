@@ -1,0 +1,38 @@
+{
+  "header": {
+    "eyebrow": "How it works",
+    "title": "From the factory gate to an outcome",
+    "intro": "The same four steps in every country, adapted to each country's laws and remedy mechanisms."
+  },
+  "myvox": {
+    "eyebrow": "The MyVox tool",
+    "title": "How concerns are recorded",
+    "intro": "MyVox is GRC's documentation and monitoring tool. It has two parts: a mobile app that labour monitors use at Worker Centres, and a central platform where the data is managed.",
+    "bilingual": "Bilingual: English ·",
+    "bilingualNative": "اردو",
+    "outro": "Together, these steps produce a reliable dataset that shows patterns in reported violations by gender, age and location, and whether and how workers pursued remedy.",
+    "button": "Explore the data dashboard",
+    "steps": [
+      {
+        "title": "Recorded at the Worker Centre",
+        "body": "Labour monitors receive workers' concerns and enter each one into the MyVox mobile app, with the worker's consent, capturing the details of the case."
+      },
+      {
+        "title": "Cleaned",
+        "body": "GRC's data team checks for missing information, corrects entry errors and standardises the terms used."
+      },
+      {
+        "title": "Checked",
+        "body": "Each case is validated to make sure it meets the project's criteria and accurately reflects the violations reported."
+      },
+      {
+        "title": "Translated",
+        "body": "Where needed, entries are translated so the whole dataset uses one consistent language for analysis and reporting."
+      }
+    ]
+  },
+  "evidence": {
+    "title": "From individual cases to shared evidence",
+    "body": "Cases are anonymised and aggregated before they're analysed. Together, the data shows where violations recur and where remedy stalls, and that evidence goes to employers, governments and international brands so they can act. A worker's identity is only ever shared with their informed consent."
+  }
+}

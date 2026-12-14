@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "title": "Beyond the Gate",
+    "intro": "A Global Rights Compliance programme supporting workers to raise concerns, access remedy, and build evidence for change.",
+    "howItWorksButton": "How it works",
+    "brandsButton": "For brands and buyers",
+    "image": "/uploads/illustrations/gate-mark.svg"
+  },
+  "explainer": {
+    "title": "How community-based monitoring works.",
+    "body": "Trained labour monitors at community-based centres help workers understand their rights, document concerns with consent using GRC's MyVox tool, refer them to the right remedy pathway and follow up until there's an outcome.",
+    "button": "How it works"
+  },
+  "countries": {
+    "eyebrow": "Where we work",
+    "title": "One model, adapted country by country"
+  },
+  "figures": {
+    "eyebrow": "Pakistan in numbers",
+    "title": "What workers have told us",
+    "asOf": "As of",
+    "icons": [
+      {
+        "image": "/uploads/illustrations/doorway.svg"
+      },
+      {
+        "image": "/uploads/illustrations/document.svg"
+      },
+      {
+        "image": "/uploads/illustrations/scales.svg"
+      }
+    ]
+  },
+  "brands": {
+    "image": "/uploads/illustrations/magnifier-weave.svg",
+    "eyebrow": "For brands and buyers",
+    "title": "Evidence from the workers in your supply chain",
+    "body": "Worker-generated evidence can help companies identify recurring labour-rights concerns, assess actual and potential adverse human rights impacts, and understand barriers to remedy. Beyond the Gate can inform human rights due diligence and engagement with workers and their representatives, and support companies in considering appropriate responses.",
+    "link": "How brands work with us"
+  },
+  "founding": {
+    "image": "/uploads/illustrations/spool.svg",
+    "badge": "Limited places",
+    "title": "Become a founding member",
+    "body": "We're inviting a small group of brands to shape how worker-generated evidence is used across the industry.",
+    "button": "Register interest"
+  },
+  "entryCards": {
+    "brandsTitle": "For brands and buyers",
+    "brandsBody": "Why worker-generated evidence matters, and how to engage.",
+    "evidenceTitle": "Our evidence",
+    "evidenceBody": "Reports, briefs and guides from each country."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "intro": "For brands, buyers, industry bodies, partners and media."
+  }
+}

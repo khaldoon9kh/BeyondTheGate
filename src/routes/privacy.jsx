@@ -1,5 +1,8 @@
 import { useHead } from "@/lib/head";
 import { PageHeader } from "@/components/site/PageHeader";
+import { tf, usePageContent } from "@/content/site";
+import { PrivacyDocument } from "../../tina/__generated__/types";
+import json from "../../content/privacy/index.json";
 
 const HEAD = {
   meta: [
@@ -20,11 +23,17 @@ const HEAD = {
 
 export default function Privacy() {
   useHead(HEAD);
+  const page = usePageContent(PrivacyDocument, "privacy", json);
   return (
     <>
-      <PageHeader eyebrow="Privacy" title="Privacy notice" />
+      <PageHeader content={page.header} />
       <section className="container-page py-10">
-        <p className="text-lg text-muted-foreground">[Privacy notice to be provided by GRC]</p>
+        <p
+          className="whitespace-pre-line text-lg text-muted-foreground"
+          data-tina-field={tf(page, "body")}
+        >
+          {page.body}
+        </p>
       </section>
     </>
   );

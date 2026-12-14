@@ -3,8 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/tina.mjs dev -c \"vite\"",
+    "dev:site": "vite",
+    "build": "node scripts/tina.mjs build && vite build",
+    "build:local": "node scripts/tina.mjs build --local --skip-cloud-checks && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write ."
@@ -16,11 +18,13 @@
     "react-dom": "^19.2.0",
     "react-router": "^7.18.7",
     "tailwind-merge": "^3.5.0",
+    "tinacms": "^3.15.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
     "@tailwindcss/vite": "^4.2.1",
+    "@tinacms/cli": "^4.0.5",
     "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",

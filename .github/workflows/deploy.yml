@@ -35,10 +35,23 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      # Builds the site and the TinaCMS editor (at <site>/admin/index.html).
+      # TINA_CLIENT_ID and TINA_TOKEN are repository secrets from the TinaCloud project
+      # (Settings → Secrets and variables → Actions). Without them the site still builds,
+      # but the editor can't sign in or save.
       - name: Build
-        run: npm run build
+        run: |
+          if [ -n "$TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then
+            npm run build
+          else
+            echo "::warning::TINA_CLIENT_ID / TINA_TOKEN secrets are not set. Building without the TinaCloud editor."
+            npm run build:local
+          fi
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          TINA_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
 
       # GitHub Pages has no "send every URL to index.html" setting. Serving the app
       # as the 404 page makes direct links like /countries/pakistan load correctly.

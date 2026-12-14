@@ -1,34 +1,44 @@
-import { countries } from "./countries";
+import { useCountries, useGlobal } from "./site";
 
-/** Pages grouped under "About us" (a dropdown in the header, a column in the footer). */
-export const aboutNavItems = [
-  { to: "/who-we-are", label: "Who we are" },
-  { to: "/how-it-works", label: "How it works" },
-  { to: "/partners", label: "Partners" },
-];
+/**
+ * Menu items for the header and footer. The labels are edited in Tina ("Site-wide" → "Menu
+ * labels"; country names on each country page). Which pages appear, and in what order, is set here.
+ * Each item has `field`: the place its label is edited (for click-to-edit).
+ */
+export function useNav() {
+  const { nav } = useGlobal();
+  const countries = useCountries();
+  const item = (to, key) => ({ to, label: nav[key], source: nav, field: key });
 
-/** One menu item per country page. */
-export const countryNavItems = countries.map((c) => ({
-  to: `/countries/${c.slug}`,
-  label: c.name,
-}));
+  /** Pages grouped under "About us" (a dropdown in the header, a column in the footer). */
+  const about = [
+    item("/who-we-are", "whoWeAre"),
+    item("/how-it-works", "howItWorks"),
+    item("/partners", "partners"),
+  ];
 
-/** Other main pages. */
-export const pageNavItems = [
-  { to: "/brands", label: "Brands" },
-  { to: "/resources", label: "Resources" },
-  { to: "/dashboard", label: "Data dashboard" },
-  { to: "/contact", label: "Contact" },
-];
+  /** One menu item per country page. */
+  const countryItems = countries.map((c) => ({
+    to: `/countries/${c.slug}`,
+    label: c.name,
+    source: c,
+    field: "name",
+  }));
 
-/** Header menu. An item with `children` is shown as a dropdown. */
-export const headerNavItems = [
-  { label: "About us", children: aboutNavItems },
-  ...countryNavItems,
-  ...pageNavItems,
-];
+  /** Other main pages. */
+  const pages = [
+    item("/brands", "brands"),
+    item("/resources", "resources"),
+    item("/dashboard", "dashboard"),
+    item("/contact", "contact"),
+  ];
 
-/** External links shown at the bottom of the footer. */
-export const GRC_WEBSITE = "https://globalrightscompliance.org";
-export const GRC_COOKIE_POLICY =
-  "https://consent.vsolo.org/?lang=en#t=Af___xcgMEZQZPLy8igoKP___ygoKO7u7jl3VPLy8igoKAUEAA&o=globalrightscompliance.org";
+  /** Header menu. An item with `children` is shown as a dropdown. */
+  const header = [
+    { label: nav.aboutUs, source: nav, field: "aboutUs", children: about },
+    ...countryItems,
+    ...pages,
+  ];
+
+  return { about, countries: countryItems, pages, header };
+}

@@ -1,0 +1,11 @@
+{
+  "header": {
+    "eyebrow": "Data dashboard",
+    "title": "MyVox data dashboard",
+    "intro": "Anonymised data on the concerns workers raise at Worker Centres in Pakistan, recorded by labour monitors through MyVox."
+  },
+  "buttons": {
+    "myvox": "How MyVox works",
+    "country": "Beyond the Gate in Pakistan"
+  }
+}

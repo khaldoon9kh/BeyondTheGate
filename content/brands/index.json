@@ -1,0 +1,94 @@
+{
+  "header": {
+    "eyebrow": "For brands, buyers and industry bodies",
+    "title": "See what audits miss",
+    "intro": "Evidence gathered by workers, outside the factory, shows where labour rights violations recur and where remedy stalls. Beyond the Gate turns it into insight you can act on.",
+    "button": "Talk to us about your sourcing regions",
+    "image": "/uploads/illustrations/magnifier-weave.svg"
+  },
+  "benefits": [
+    {
+      "title": "Beyond the audit",
+      "body": "Workers speak more freely outside the factory gate, away from management. Concerns surface that audits rarely capture."
+    },
+    {
+      "title": "Patterns, not anecdotes",
+      "body": "Anonymised, aggregated data shows which issues recur, where, and which remedy pathways are failing."
+    },
+    {
+      "title": "Due diligence that responds",
+      "body": "Evidence supports human rights due diligence and helps you prioritise remediation across your supply chain."
+    }
+  ],
+  "figures": {
+    "eyebrow": "Pakistan",
+    "title": "What workers reported in Pakistan",
+    "note": "Worker-reported data recorded through MyVox, as of"
+  },
+  "membership": {
+    "title": "Ways to work with us",
+    "openTitle": "Open to everyone",
+    "openItems": [
+      "Public evidence briefs and reports",
+      "Headline data from Pakistan and Cambodia",
+      "Responsible sourcing toolkit (coming soon)",
+      "Routes to Remedy Guide (coming soon)"
+    ],
+    "openButton": "Browse resources",
+    "foundingImage": "/uploads/illustrations/spool.svg",
+    "foundingTitle": "Founding members",
+    "foundingBadge": "Limited places",
+    "foundingIntro": "We're inviting a small group of brands to become founding members and shape how worker-generated evidence is used across the industry.",
+    "foundingItems": [
+      "Tailored evidence briefs on your sourcing regions and suppliers",
+      "A seat at the six-monthly brand roundtables",
+      "Earlier and more detailed access to anonymised data",
+      "A direct channel for cases shared with worker consent, with remediation support and follow-up",
+      "A voice in how Beyond the Gate develops"
+    ],
+    "foundingFee": "Membership is by annual fee. Details on request.",
+    "foundingButton": "Register interest"
+  },
+  "payToPlay": {
+    "title": "Remedy is never pay-to-play",
+    "body": "Workers' access to Worker Centres, support and remedy never depends on brand membership. Where a worker consents to raising a concern involving any brand's supplier, we raise it, whether or not that brand is a member. Public evidence briefs are published in full and aren't reviewed or edited by members."
+  },
+  "roundtables": {
+    "eyebrow": "Brand roundtables",
+    "title": "From evidence to solutions, twice a year",
+    "body": "Every six months we bring brands and buyers together with trade unions and labour rights organisations to work through what the evidence is showing. Each roundtable covers the issues coming up most often, where remedy is getting stuck, and what brands can do about it, whether through supplier engagement, their own purchasing practices or joint action. We agree actions and check back on progress at the next session.",
+    "image": "/uploads/illustrations/roundtable.svg",
+    "items": [
+      "Findings from the latest worker-generated data",
+      "Discussion of recurring issues and blocked remedy pathways",
+      "Agreed actions, with follow-up at the next roundtable"
+    ],
+    "confidentialTitle": "Confidential",
+    "confidentialBody": "Held under the Chatham House Rule. No individual worker or case is identified.",
+    "joinTitle": "Who can join",
+    "joinBody": "Open to founding members. During the launch phase we're also inviting brands sourcing from Pakistan and Cambodia to take part ahead of membership."
+  },
+  "dataProtection": {
+    "image": "/uploads/illustrations/padlock.svg",
+    "title": "How worker data is protected",
+    "body": "Workers decide what happens with their information. Brands receive anonymised, aggregated evidence. A worker's identity or an individual case is shared only with their informed consent, and only where it's safe to do so."
+  },
+  "engage": {
+    "title": "How to engage"
+  },
+  "dueDiligence": {
+    "title": "Built for human rights due diligence",
+    "body": "The UN Guiding Principles and OECD Guidelines expect companies to identify risks, track remediation and listen to affected workers. Mandatory due diligence laws increasingly require it too. Beyond the Gate gives you a worker-led source of evidence for all three, rather than relying only on audits and supplier self-reporting."
+  },
+  "toolkit": {
+    "image": "/uploads/illustrations/needle.svg",
+    "eyebrow": "Coming soon",
+    "title": "Responsible sourcing toolkit",
+    "body": "Practical guidance on using worker-generated evidence in sourcing decisions, supplier engagement and remediation, including how your own purchasing practices affect labour conditions."
+  },
+  "cta": {
+    "title": "Help shape what comes next",
+    "body": "Founding membership is open to a small number of brands sourcing from Pakistan and Cambodia.",
+    "button": "Register interest"
+  }
+}

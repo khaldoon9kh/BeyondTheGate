@@ -9,6 +9,7 @@ import {
 
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteContentProvider } from "@/content/SiteContentProvider";
 
 export function NotFoundComponent() {
   return (
@@ -68,7 +69,7 @@ export function ErrorComponent() {
 
 export default function RootComponent() {
   return (
-    <>
+    <SiteContentProvider>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:p-3"
@@ -82,6 +83,6 @@ export default function RootComponent() {
       </main>
       <SiteFooter />
       <ScrollRestoration />
-    </>
+    </SiteContentProvider>
   );
 }

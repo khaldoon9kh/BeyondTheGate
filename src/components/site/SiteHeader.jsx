@@ -2,7 +2,8 @@ import { GrcLogo } from "./GrcLogo";
 import { Link, NavLink, useLocation } from "react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { headerNavItems } from "@/content/navigation";
+import { useNav } from "@/content/navigation";
+import { tf, useGlobal } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const navLinkClass = (isActive) =>
@@ -18,7 +19,7 @@ function NavDropdown({ item }) {
   const buttonRef = useRef(null);
   const { pathname } = useLocation();
   const active = item.children.some((c) => c.to === pathname);
-  const menuId = `menu-${item.label.toLowerCase().replace(/\s+/g, "-")}`;
+  const menuId = `menu-${item.field}`;
 
   useEffect(() => {
     if (!open) return;
@@ -49,7 +50,7 @@ function NavDropdown({ item }) {
         onClick={() => setOpen((o) => !o)}
         className={navLinkClass(active)}
       >
-        {item.label}
+        <span data-tina-field={tf(item.source, item.field)}>{item.label}</span>
         <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
@@ -69,7 +70,7 @@ function NavDropdown({ item }) {
                   )
                 }
               >
-                {c.label}
+                <span data-tina-field={tf(c.source, c.field)}>{c.label}</span>
               </NavLink>
             </li>
           ))}
@@ -84,6 +85,8 @@ const mobileLinkClass = ({ isActive }) =>
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { header } = useGlobal();
+  const nav = useNav();
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
@@ -91,11 +94,17 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
             <span className="flex flex-col leading-tight max-[439px]:sr-only">
-              <span className="whitespace-nowrap font-display text-lg tracking-tight">
-                Beyond the Gate
+              <span
+                className="whitespace-nowrap font-display text-lg tracking-tight"
+                data-tina-field={tf(header, "siteName")}
+              >
+                {header.siteName}
               </span>
-              <span className="whitespace-nowrap text-xs text-muted-foreground">
-                A GRC initiative
+              <span
+                className="whitespace-nowrap text-xs text-muted-foreground"
+                data-tina-field={tf(header, "tagline")}
+              >
+                {header.tagline}
               </span>
             </span>
           </Link>
@@ -105,11 +114,16 @@ export function SiteHeader() {
         </div>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
-          {headerNavItems.map((i) =>
+          {nav.header.map((i) =>
             i.children ? (
-              <NavDropdown key={i.label} item={i} />
+              <NavDropdown key={i.field} item={i} />
             ) : (
-              <NavLink key={i.to} to={i.to} className={({ isActive }) => navLinkClass(isActive)}>
+              <NavLink
+                key={i.to}
+                to={i.to}
+                className={({ isActive }) => navLinkClass(isActive)}
+                data-tina-field={tf(i.source, i.field)}
+              >
                 {i.label}
               </NavLink>
             ),
@@ -120,8 +134,9 @@ export function SiteHeader() {
           <Link
             to="/brands#membership"
             className="hidden whitespace-nowrap rounded-full border border-primary px-3 py-1 text-sm font-semibold hover:bg-primary hover:text-primary-foreground xl:inline-flex"
+            data-tina-field={tf(header, "foundingButton")}
           >
-            Founding members
+            {header.foundingButton}
           </Link>
           <button
             type="button"
@@ -139,10 +154,12 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-nav" className="border-t bg-background xl:hidden">
           <nav className="container-page flex flex-col py-3" aria-label="Main">
-            {headerNavItems.map((i) =>
+            {nav.header.map((i) =>
               i.children ? (
-                <div key={i.label} className="flex flex-col border-b py-3">
-                  <p className="eyebrow">{i.label}</p>
+                <div key={i.field} className="flex flex-col border-b py-3">
+                  <p className="eyebrow" data-tina-field={tf(i.source, i.field)}>
+                    {i.label}
+                  </p>
                   {i.children.map((c) => (
                     <NavLink
                       key={c.to}
@@ -152,7 +169,7 @@ export function SiteHeader() {
                         cn("py-2 ps-3 text-lg font-medium", isActive && "text-ink-soft")
                       }
                     >
-                      {c.label}
+                      <span data-tina-field={tf(c.source, c.field)}>{c.label}</span>
                     </NavLink>
                   ))}
                 </div>
@@ -162,6 +179,7 @@ export function SiteHeader() {
                   to={i.to}
                   onClick={() => setOpen(false)}
                   className={mobileLinkClass}
+                  data-tina-field={tf(i.source, i.field)}
                 >
                   {i.label}
                 </NavLink>
@@ -171,8 +189,9 @@ export function SiteHeader() {
               to="/brands#membership"
               onClick={() => setOpen(false)}
               className="mt-3 self-start rounded-full border border-primary px-4 py-2 text-base font-semibold"
+              data-tina-field={tf(header, "foundingButton")}
             >
-              Founding members
+              {header.foundingButton}
             </Link>
           </nav>
         </div>

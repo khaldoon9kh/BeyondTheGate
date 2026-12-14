@@ -1,45 +1,45 @@
 import { Link } from "react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { z } from "zod";
 import { AlertTriangle, ArrowRight } from "lucide-react";
+import { ENQUIRIES_EMAIL } from "@/content/links";
+import { tf, useGlobal } from "@/content/site";
 
-const ENQUIRIES_EMAIL = "beyondthegate@grcompliance.org";
-
-const ENQUIRY_TYPES = {
-  founding: "Founding membership",
-  briefs: "Evidence briefs",
-  partnership: "Partnership",
-  media: "Media",
-  other: "Other",
-};
-
-const ENQUIRY_KEYS = Object.keys(ENQUIRY_TYPES);
-const COUNTRIES = ["Pakistan", "Cambodia", "Both"];
-
-const formSchema = z.object({
-  name: z.string().trim().min(1, "Please enter your name").max(100),
-  organisation: z.string().trim().min(1, "Please enter your organisation").max(150),
-  country: z.enum(COUNTRIES, { error: "Please choose a country" }),
-  type: z.enum(ENQUIRY_KEYS, { error: "Please choose an enquiry type" }),
-  email: z.string().trim().email("Please enter a valid email").max(255),
-  message: z.string().trim().min(1, "Please enter a message").max(2000),
-});
+/** Validation rules. The error messages come from the content ("Site-wide" → "Contact form"). */
+function buildSchema(f, countryOptions, enquiryKeys) {
+  return z.object({
+    name: z.string().trim().min(1, f.errorName).max(100),
+    organisation: z.string().trim().min(1, f.errorOrganisation).max(150),
+    country: z.enum(countryOptions, { error: f.errorCountry }),
+    type: z.enum(enquiryKeys, { error: f.errorType }),
+    email: z.string().trim().email(f.errorEmail).max(255),
+    message: z.string().trim().min(1, f.errorMessage).max(2000),
+  });
+}
 
 const field = "mt-1 w-full rounded-md border bg-background px-3 py-2.5 text-base";
 
 /**
  * Enquiry form for organisations. On submit it opens the visitor's email app with a
  * pre-filled message to ENQUIRIES_EMAIL. `defaultType` pre-selects the enquiry type
- * (one of the ENQUIRY_TYPES keys; anything else is ignored).
+ * (one of the enquiry type keys, e.g. "founding"; anything else is ignored).
  */
 export function ContactForm({ defaultType }) {
+  const { contactForm: f } = useGlobal();
   const [errors, setErrors] = useState({});
-  const initialType = ENQUIRY_KEYS.includes(defaultType) ? defaultType : "";
+
+  const countryOptions = useMemo(
+    () => (f.countryOptions ?? []).filter(Boolean),
+    [f.countryOptions],
+  );
+  const enquiryTypes = useMemo(() => f.enquiryTypes ?? [], [f.enquiryTypes]);
+  const enquiryKeys = enquiryTypes.map((t) => t.key);
+  const initialType = enquiryKeys.includes(defaultType) ? defaultType : "";
 
   function onSubmit(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    const parsed = formSchema.safeParse(data);
+    const parsed = buildSchema(f, countryOptions, enquiryKeys).safeParse(data);
     if (!parsed.success) {
       const errs = {};
       for (const issue of parsed.error.issues) errs[String(issue.path[0])] ??= issue.message;
@@ -48,36 +48,52 @@ export function ContactForm({ defaultType }) {
     }
     setErrors({});
     const v = parsed.data;
-    const subject = `${ENQUIRY_TYPES[v.type]} enquiry — ${v.organisation}`;
-    const body = `Name: ${v.name}\nOrganisation: ${v.organisation}\nCountry of interest: ${v.country}\nEmail: ${v.email}\n\n${v.message}`;
+    const typeLabel = enquiryTypes.find((t) => t.key === v.type)?.label ?? v.type;
+    const subject = `${typeLabel} enquiry — ${v.organisation}`;
+    const body = `${f.nameLabel}: ${v.name}\n${f.organisationLabel}: ${v.organisation}\n${f.countryLabel}: ${v.country}\n${f.emailLabel}: ${v.email}\n\n${v.message}`;
     window.location.href = `mailto:${ENQUIRIES_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
+  const errorKeys = {
+    name: "errorName",
+    organisation: "errorOrganisation",
+    country: "errorCountry",
+    type: "errorType",
+    email: "errorEmail",
+    message: "errorMessage",
+  };
   const err = (k) =>
     errors[k] ? (
-      <p id={`${k}-error`} className="mt-1 text-sm font-semibold text-destructive">
+      <p
+        id={`${k}-error`}
+        className="mt-1 text-sm font-semibold text-destructive"
+        data-tina-field={tf(f, errorKeys[k])}
+      >
         {errors[k]}
       </p>
     ) : null;
+
+  const label = (id, key) => (
+    <label htmlFor={id} className="font-semibold" data-tina-field={tf(f, key)}>
+      {f[key]}
+    </label>
+  );
 
   return (
     <>
       <div className="card-surface flex gap-3 border-s-4 border-s-accent p-4">
         <AlertTriangle className="mt-0.5 size-5 shrink-0 text-ink-soft" />
         <p className="font-semibold">
-          Workers: please don't use this form. Contact a local trade union or partner organisation
-          directly so your concern can be recorded safely.{" "}
-          <Link to="/partners" className="underline">
-            Find a partner organisation
+          <span data-tina-field={tf(f, "workerNotice")}>{f.workerNotice}</span>{" "}
+          <Link to="/partners" className="underline" data-tina-field={tf(f, "workerNoticeLink")}>
+            {f.workerNoticeLink}
           </Link>
         </p>
       </div>
 
       <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
         <div>
-          <label htmlFor="name" className="font-semibold">
-            Name
-          </label>
+          {label("name", "nameLabel")}
           <input
             id="name"
             name="name"
@@ -89,9 +105,7 @@ export function ContactForm({ defaultType }) {
           {err("name")}
         </div>
         <div>
-          <label htmlFor="organisation" className="font-semibold">
-            Organisation
-          </label>
+          {label("organisation", "organisationLabel")}
           <input
             id="organisation"
             name="organisation"
@@ -103,21 +117,20 @@ export function ContactForm({ defaultType }) {
           {err("organisation")}
         </div>
         <div>
-          <label htmlFor="country" className="font-semibold">
-            Country of interest
-          </label>
+          {label("country", "countryLabel")}
           <select
             id="country"
             name="country"
             defaultValue=""
             className={field}
             aria-invalid={!!errors["country"]}
+            data-tina-field={tf(f, "countryOptions")}
           >
             <option value="" disabled>
-              Choose…
+              {f.choose}
             </option>
-            {COUNTRIES.map((c) => (
-              <option key={c} value={c}>
+            {countryOptions.map((c, i) => (
+              <option key={i} value={c}>
                 {c}
               </option>
             ))}
@@ -125,9 +138,7 @@ export function ContactForm({ defaultType }) {
           {err("country")}
         </div>
         <div>
-          <label htmlFor="type" className="font-semibold">
-            Enquiry type
-          </label>
+          {label("type", "typeLabel")}
           <select
             id="type"
             name="type"
@@ -135,22 +146,21 @@ export function ContactForm({ defaultType }) {
             defaultValue={initialType}
             className={field}
             aria-invalid={!!errors["type"]}
+            data-tina-field={tf(f, "enquiryTypes")}
           >
             <option value="" disabled>
-              Choose…
+              {f.choose}
             </option>
-            {Object.entries(ENQUIRY_TYPES).map(([k, label]) => (
-              <option key={k} value={k}>
-                {label}
+            {enquiryTypes.map((t) => (
+              <option key={t.key} value={t.key}>
+                {t.label}
               </option>
             ))}
           </select>
           {err("type")}
         </div>
         <div>
-          <label htmlFor="email" className="font-semibold">
-            Email
-          </label>
+          {label("email", "emailLabel")}
           <input
             id="email"
             name="email"
@@ -163,9 +173,7 @@ export function ContactForm({ defaultType }) {
           {err("email")}
         </div>
         <div>
-          <label htmlFor="message" className="font-semibold">
-            Message
-          </label>
+          {label("message", "messageLabel")}
           <textarea
             id="message"
             name="message"
@@ -177,14 +185,15 @@ export function ContactForm({ defaultType }) {
           {err("message")}
         </div>
         <button type="submit" className="btn btn-primary">
-          Send enquiry <ArrowRight className="size-4" />
+          <span data-tina-field={tf(f, "submit")}>{f.submit}</span>{" "}
+          <ArrowRight className="size-4" />
         </button>
         <p className="text-sm text-muted-foreground">
-          Read our{" "}
-          <Link to="/privacy" className="underline">
-            privacy notice
+          <span data-tina-field={tf(f, "privacyBefore")}>{f.privacyBefore}</span>{" "}
+          <Link to="/privacy" className="underline" data-tina-field={tf(f, "privacyLink")}>
+            {f.privacyLink}
           </Link>{" "}
-          to see how we use your details.
+          <span data-tina-field={tf(f, "privacyAfter")}>{f.privacyAfter}</span>
         </p>
       </form>
     </>

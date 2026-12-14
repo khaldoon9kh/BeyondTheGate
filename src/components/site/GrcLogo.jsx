@@ -1,25 +1,29 @@
-import grcLogoLight from "@/assets/grc-logo.svg";
-import grcLogoDark from "@/assets/grc-logo-dark.png";
+import { asset, tf, useGlobal } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Logo files and their natural sizes (used to reserve space before the image loads). */
-const LOGOS = {
+/** Natural sizes of the original logo files (used to reserve space before the image loads). */
+const SIZES = {
   // White logo, for dark backgrounds (footer, green panels).
-  light: { src: grcLogoLight, width: 155, height: 57 },
+  light: { width: 155, height: 57 },
   // Forest-green logo, for light backgrounds (header).
-  dark: { src: grcLogoDark, width: 680, height: 240 },
+  dark: { width: 680, height: 240 },
 };
 
-/** Global Rights Compliance logo. Use variant="light" on dark backgrounds, "dark" on light ones. */
+/**
+ * Global Rights Compliance logo. Use variant="light" on dark backgrounds, "dark" on light ones.
+ * The logo files are set in Tina ("Site-wide" → "GRC logo").
+ */
 export function GrcLogo({ variant = "light", className }) {
-  const logo = LOGOS[variant];
+  const { logos } = useGlobal();
+  const src = logos?.[variant];
+  if (!src) return null;
   return (
     <img
-      src={logo.src}
+      src={asset(src)}
       alt="Global Rights Compliance"
-      width={logo.width}
-      height={logo.height}
+      {...SIZES[variant]}
       className={cn("w-auto", className)}
+      data-tina-field={tf(logos, variant)}
     />
   );
 }

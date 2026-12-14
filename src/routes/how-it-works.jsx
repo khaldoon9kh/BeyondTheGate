@@ -3,29 +3,12 @@ import { useHead } from "@/lib/head";
 import { ArrowRight, Database, Eraser, Languages, ListChecks, Smartphone } from "lucide-react";
 import { FourSteps } from "@/components/site/FourSteps";
 import { PageHeader } from "@/components/site/PageHeader";
+import { tf, usePageContent } from "@/content/site";
+import { HowItWorksDocument } from "../../tina/__generated__/types";
+import json from "../../content/how-it-works/index.json";
 
-const MYVOX_STEPS = [
-  {
-    icon: Smartphone,
-    title: "Recorded at the Worker Centre",
-    body: "Labour monitors receive workers' concerns and enter each one into the MyVox mobile app, with the worker's consent, capturing the details of the case.",
-  },
-  {
-    icon: Eraser,
-    title: "Cleaned",
-    body: "GRC's data team checks for missing information, corrects entry errors and standardises the terms used.",
-  },
-  {
-    icon: ListChecks,
-    title: "Checked",
-    body: "Each case is validated to make sure it meets the project's criteria and accurately reflects the violations reported.",
-  },
-  {
-    icon: Languages,
-    title: "Translated",
-    body: "Where needed, entries are translated so the whole dataset uses one consistent language for analysis and reporting.",
-  },
-];
+/** Icons for the four MyVox steps, in order (kept in code). */
+const MYVOX_ICONS = [Smartphone, Eraser, ListChecks, Languages];
 
 const HEAD = {
   meta: [
@@ -46,13 +29,10 @@ const HEAD = {
 
 export default function HowItWorks() {
   useHead(HEAD);
+  const { header, myvox, evidence } = usePageContent(HowItWorksDocument, "howItWorks", json);
   return (
     <>
-      <PageHeader
-        eyebrow="How it works"
-        title="From the factory gate to an outcome"
-        intro="The same four steps in every country, adapted to each country's laws and remedy mechanisms."
-      />
+      <PageHeader content={header} />
 
       <section className="container-page py-12 md:py-16">
         <FourSteps />
@@ -61,37 +41,52 @@ export default function HowItWorks() {
       <section id="myvox" className="container-page scroll-mt-20 py-12 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="eyebrow mb-2">The MyVox tool</p>
-            <h2 className="text-h2">How concerns are recorded</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              MyVox is GRC's documentation and monitoring tool. It has two parts: a mobile app that
-              labour monitors use at Worker Centres, and a central platform where the data is
-              managed.
+            <p className="eyebrow mb-2" data-tina-field={tf(myvox, "eyebrow")}>
+              {myvox.eyebrow}
+            </p>
+            <h2 className="text-h2" data-tina-field={tf(myvox, "title")}>
+              {myvox.title}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground" data-tina-field={tf(myvox, "intro")}>
+              {myvox.intro}
             </p>
             <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">
-              Bilingual: English · <span lang="ur">اردو</span>
+              <span data-tina-field={tf(myvox, "bilingual")}>{myvox.bilingual}</span>{" "}
+              <span lang="ur" data-tina-field={tf(myvox, "bilingualNative")}>
+                {myvox.bilingualNative}
+              </span>
             </p>
-            <p className="mt-4 text-muted-foreground">
-              Together, these steps produce a reliable dataset that shows patterns in reported
-              violations by gender, age and location, and whether and how workers pursued remedy.
+            <p className="mt-4 text-muted-foreground" data-tina-field={tf(myvox, "outro")}>
+              {myvox.outro}
             </p>
             <Link to="/dashboard" className="btn btn-primary mt-6">
-              Explore the data dashboard <ArrowRight className="size-4 rtl:rotate-180" />
+              <span data-tina-field={tf(myvox, "button")}>{myvox.button}</span>{" "}
+              <ArrowRight className="size-4 rtl:rotate-180" />
             </Link>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
-            {MYVOX_STEPS.map((step, i) => (
-              <li key={step.title} className="card-surface p-5">
-                <div className="flex items-center justify-between">
-                  <step.icon className="size-6 text-ink-soft" aria-hidden />
-                  <span className="font-display text-2xl text-primary">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-lg">{step.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
-              </li>
-            ))}
+            {myvox.steps.map((step, i) => {
+              const Icon = MYVOX_ICONS[i] ?? Smartphone;
+              return (
+                <li key={i} className="card-surface p-5">
+                  <div className="flex items-center justify-between">
+                    <Icon className="size-6 text-ink-soft" aria-hidden />
+                    <span className="font-display text-2xl text-primary">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg" data-tina-field={tf(step, "title")}>
+                    {step.title}
+                  </h3>
+                  <p
+                    className="mt-1 text-sm text-muted-foreground"
+                    data-tina-field={tf(step, "body")}
+                  >
+                    {step.body}
+                  </p>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
@@ -100,12 +95,11 @@ export default function HowItWorks() {
         <div className="container-page grid gap-6 py-12 md:grid-cols-[auto_1fr] md:items-center md:py-16">
           <Database className="size-12 text-accent" />
           <div>
-            <h2 className="text-h2">From individual cases to shared evidence</h2>
-            <p className="mt-3 max-w-3xl text-lg opacity-90">
-              Cases are anonymised and aggregated before they're analysed. Together, the data shows
-              where violations recur and where remedy stalls, and that evidence goes to employers,
-              governments and international brands so they can act. A worker's identity is only ever
-              shared with their informed consent.
+            <h2 className="text-h2" data-tina-field={tf(evidence, "title")}>
+              {evidence.title}
+            </h2>
+            <p className="mt-3 max-w-3xl text-lg opacity-90" data-tina-field={tf(evidence, "body")}>
+              {evidence.body}
             </p>
           </div>
         </div>

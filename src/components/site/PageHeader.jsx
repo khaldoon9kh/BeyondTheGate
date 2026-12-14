@@ -1,4 +1,11 @@
-export function PageHeader({ eyebrow, title, intro, children, art }) {
+import { tf } from "@/content/site";
+
+/**
+ * Page title band. Pass `content` (a "Page header" group from the content) to show its
+ * eyebrow, title and intro with click-to-edit; `title` overrides the content's title.
+ */
+export function PageHeader({ content: h = {}, title, children, art }) {
+  const heading = title ?? h.title;
   return (
     <section className="border-b bg-secondary/60">
       <div
@@ -9,9 +16,22 @@ export function PageHeader({ eyebrow, title, intro, children, art }) {
         }
       >
         <div>
-          {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
-          <h1 className="max-w-3xl text-h1">{title}</h1>
-          {intro && <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+          {h.eyebrow && (
+            <div className="eyebrow mb-3" data-tina-field={tf(h, "eyebrow")}>
+              {h.eyebrow}
+            </div>
+          )}
+          <h1 className="max-w-3xl text-h1" data-tina-field={tf(h, "title")}>
+            {heading}
+          </h1>
+          {h.intro && (
+            <p
+              className="mt-4 max-w-2xl text-lg text-muted-foreground"
+              data-tina-field={tf(h, "intro")}
+            >
+              {h.intro}
+            </p>
+          )}
           {children}
         </div>
         {art}

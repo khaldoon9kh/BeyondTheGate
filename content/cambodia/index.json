@@ -1,0 +1,58 @@
+{
+  "slug": "cambodia",
+  "language": "km",
+  "name": "Cambodia",
+  "nativeName": "កម្ពុជា",
+  "outline": "/uploads/illustrations/cambodia-outline.svg",
+  "summary": "Worker Centres in Phnom Penh, Kandal and Kampong Speu.",
+  "context": "Cambodia's garment, footwear and travel goods sector is one of the country's largest employers, with a workforce made up largely of women. Beyond the Gate is being adapted to Cambodia's laws and remedy mechanisms with local unions, building on the model proven in Pakistan.",
+  "resourcesButton": "Cambodia resources",
+  "centresHeading": "Worker Centres",
+  "centresSummary": "Worker Centres run with local unions in three garment-producing areas.",
+  "regions": ["Phnom Penh", "Kandal", "Kampong Speu"],
+  "partnersTitle": "Partners",
+  "partners": [
+    {
+      "name": "C.CAWDU",
+      "description": "Coalition of Cambodian Apparel Workers Democratic Union.",
+      "website": "",
+      "contact": ""
+    },
+    {
+      "name": "CATU",
+      "description": "Cambodian Alliance of Trade Unions.",
+      "website": "",
+      "contact": ""
+    }
+  ],
+  "remedyTitle": "Local remedy pathways",
+  "remedyIntro": "Labour monitors refer each concern to the route most likely to deliver remedy under Cambodia's laws.",
+  "remedyPathways": [
+    {
+      "name": "Factory grievance mechanisms",
+      "description": "Raising concerns through the factory's own grievance process, with support."
+    },
+    {
+      "name": "Ministry of Labour conciliation",
+      "description": "Conciliation of disputes through the Ministry of Labour and Vocational Training."
+    },
+    {
+      "name": "The Arbitration Council",
+      "description": "Independent arbitration of collective labour disputes."
+    },
+    {
+      "name": "Better Factories Cambodia",
+      "description": "Engagement with the ILO/IFC programme monitoring factory conditions."
+    }
+  ],
+  "resourcesTitle": "Cambodia resources",
+  "brandsLink": "Engaging in Cambodia as a brand or buyer",
+  "homeCardLink": "Explore Cambodia",
+  "partnersPageLink": "Beyond the Gate in Cambodia",
+  "brandsEngage": [
+    "Join early dialogue as Worker Centres open with C.CAWDU and CATU",
+    "Take part in the first Cambodia brand roundtable",
+    "Commit to responding to cases shared with worker consent"
+  ],
+  "brandsAboutLink": "About Cambodia"
+}

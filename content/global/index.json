@@ -1,0 +1,114 @@
+{
+  "header": {
+    "siteName": "Beyond the Gate",
+    "tagline": "A GRC initiative",
+    "foundingButton": "Founding members"
+  },
+  "logos": {
+    "dark": "/uploads/logos/grc-logo-dark.png",
+    "light": "/uploads/logos/grc-logo-light.svg"
+  },
+  "nav": {
+    "aboutUs": "About us",
+    "whoWeAre": "Who we are",
+    "howItWorks": "How it works",
+    "partners": "Partners",
+    "brands": "Brands",
+    "resources": "Resources",
+    "dashboard": "Data dashboard",
+    "contact": "Contact"
+  },
+  "footer": {
+    "siteName": "Beyond the Gate",
+    "description": "A community-led grievance mechanism run by Global Rights Compliance with local trade unions and labour rights organisations.",
+    "initiative": "A GRC initiative",
+    "aboutTitle": "About us",
+    "exploreTitle": "Explore",
+    "countriesTitle": "Where we work",
+    "copyright": "Global Rights Compliance. Beyond the Gate is run with local trade unions and labour rights organisations.",
+    "privacyLink": "Privacy notice",
+    "cookieLink": "Cookie policy",
+    "grcLink": "GRC website"
+  },
+  "steps": {
+    "stepLabel": "Step",
+    "items": [
+      {
+        "icon": "/uploads/illustrations/gate-bubble.svg",
+        "title": "Raise a concern at a centre",
+        "short": "Worker raises a concern at a centre",
+        "body": "Workers visit a community-based centre outside the factory, away from management."
+      },
+      {
+        "icon": "/uploads/illustrations/phone-tick.svg",
+        "title": "A trained labour monitor documents it, with the worker's consent",
+        "short": "Labour Monitor documents it with the worker's consent",
+        "body": "Labour monitors explain workers' rights and record the concern using GRC's MyVox tool, only with consent."
+      },
+      {
+        "icon": "/uploads/illustrations/signpost.svg",
+        "title": "Referral to the right remedy pathway",
+        "short": "Worker obtains help regarding the possible remedy routes",
+        "body": "The labour monitor helps the worker choose the route most likely to work, from workplace grievance processes to state mechanisms."
+      },
+      {
+        "icon": "/uploads/illustrations/knot.svg",
+        "title": "Follow-up until there's an outcome",
+        "short": "Labour Monitor follows up and records the outcome",
+        "body": "Labour monitors stay in touch, track progress and step in when remedy stalls."
+      }
+    ]
+  },
+  "contactForm": {
+    "workerNotice": "Workers: please don't use this form. Contact a local trade union or partner organisation directly so your concern can be recorded safely.",
+    "workerNoticeLink": "Find a partner organisation",
+    "nameLabel": "Name",
+    "organisationLabel": "Organisation",
+    "countryLabel": "Country of interest",
+    "typeLabel": "Enquiry type",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "choose": "Choose…",
+    "countryOptions": ["Pakistan", "Cambodia", "Both"],
+    "enquiryTypes": [
+      {
+        "key": "founding",
+        "label": "Founding membership"
+      },
+      {
+        "key": "briefs",
+        "label": "Evidence briefs"
+      },
+      {
+        "key": "partnership",
+        "label": "Partnership"
+      },
+      {
+        "key": "media",
+        "label": "Media"
+      },
+      {
+        "key": "other",
+        "label": "Other"
+      }
+    ],
+    "submit": "Send enquiry",
+    "privacyBefore": "Read our",
+    "privacyLink": "privacy notice",
+    "privacyAfter": "to see how we use your details.",
+    "errorName": "Please enter your name",
+    "errorOrganisation": "Please enter your organisation",
+    "errorCountry": "Please choose a country",
+    "errorType": "Please choose an enquiry type",
+    "errorEmail": "Please enter a valid email",
+    "errorMessage": "Please enter a message"
+  },
+  "partnerCard": {
+    "websiteLabel": "Website",
+    "contactLabel": "Contact"
+  },
+  "dashboardEmbed": {
+    "caption": "Data recorded through MyVox.",
+    "fullScreen": "Open full screen"
+  }
+}
