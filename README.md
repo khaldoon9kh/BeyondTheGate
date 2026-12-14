@@ -42,8 +42,12 @@ src/
 
 Most text on the site lives in `src/content/`, so it can be edited without touching the page layouts.
 
-## Deploying
+## Deploying (GitHub Pages)
 
-`npm run build` produces a static site in `dist/` that can be hosted anywhere (Netlify, Vercel, GitHub Pages, any web server).
+The site is published to GitHub Pages by `.github/workflows/deploy.yml`, which runs on every push to `main` (and can be run by hand from the **Actions** tab).
 
-The site uses client-side routing, so the host must serve `index.html` for every URL (for example `/countries/pakistan`). Most hosts call this an "SPA fallback" or "rewrite all routes to index.html".
+One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The workflow works out the site's address by itself, whether it's served from `https://<user>.github.io/<repo-name>/` or from a custom domain. GitHub Pages can't send every URL to `index.html`, so the workflow also publishes the app as `404.html`. That makes direct links such as `/countries/pakistan` load correctly.
+
+To test a sub-folder build locally: `BASE_PATH=/repo-name/ npm run build && npm run preview`.
