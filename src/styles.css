@@ -1,0 +1,296 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Beyond the Gate design system, based on the GRC / Pakistan CBM report palette:
+ *   Forest Green   #183536  primary: hero, footer, main buttons, icons
+ *   Pale Green     #ABD8D6  highlight: contrast blocks, light accents on green
+ *   Natural Beige  #E5DED3  soft sections; the page background is a lighter tint of it, with paper grain
+ *   Accent Orange  #FF5E30  accent: large text, buttons with dark text, decorative details only
+ *   Editorial Black #1E1E1E foreground: body text
+ * Other values below are tints of these five. Never hardcode colours in components.
+ *
+ * Typography (GRC type spec):
+ *   Source Serif 4, Regular 400  display and headings (forest green)
+ *   Inter, 400/500/600/700       body, UI and labels
+ *   Type scale (desktop px): Display XL 88 · Display 70 · H1 60 · H2 40 · H3 30 · H4 24.
+ *   Use the classes text-display-xl, text-display, text-h1 … text-h4. Sizes shrink
+ *   smoothly on smaller screens and reach the spec size from about 1280px wide.
+ */
+
+@theme inline {
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Khmer", system-ui, sans-serif;
+
+  --text-display-xl: clamp(3rem, 1.6rem + 5.2vw, 5.5rem);
+  --text-display-xl--line-height: 1.05;
+  --text-display: clamp(2.75rem, 1.5rem + 4vw, 4.375rem);
+  --text-display--line-height: 1.08;
+  --text-h1: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.875rem, 1.5rem + 1.25vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-h4--line-height: 1.25;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-khmer: "Noto Sans Khmer", "Noto Sans", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-ink-soft: var(--ink-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #f2eee8;
+  --foreground: #1e1e1e;
+  --card: #faf8f5;
+  --card-foreground: #1e1e1e;
+  --popover: #faf8f5;
+  --popover-foreground: #1e1e1e;
+  --primary: #183536;
+  --primary-foreground: #e5ded3;
+  --secondary: #e5ded3;
+  --secondary-foreground: #1e1e1e;
+  --muted: #e5ded3;
+  --muted-foreground: #4d4d4a;
+  --accent: #ff5e30;
+  --accent-foreground: #1e1e1e;
+  --highlight: #abd8d6;
+  --highlight-foreground: #183536;
+  --destructive: #a8261b;
+  --destructive-foreground: #ffffff;
+  --border: #d9d1c4;
+  --input: #d9d1c4;
+  --ring: #183536;
+  --ink-soft: #2a5253;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    /* Paper grain: inline SVG noise blended over the beige, so it adds texture
+       without making the page darker. Raise the slope (2.6) for more grain. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    color: var(--color-primary);
+  }
+
+  /* On dark green sections, headings take the section's light text colour. */
+  :is(.bg-primary, .text-primary-foreground) :is(h1, h2, h3, h4) {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+}
+
+/* Script-specific typography (unlayered so it beats utility line-heights). Nastaliq needs room. */
+  [lang="ur"],
+  [lang="ur"] h1,
+  [lang="ur"] h2,
+  [lang="ur"] h3 {
+    font-family: var(--font-urdu);
+    letter-spacing: 0;
+  }
+  :lang(ur):not(.font-display) {
+    font-family: var(--font-urdu);
+    line-height: 2.1;
+  }
+
+  [lang="km"],
+  [lang="km"] h1,
+  [lang="km"] h2,
+  [lang="km"] h3 {
+    font-family: var(--font-khmer);
+    letter-spacing: 0;
+  }
+  :lang(km):not(.font-display) {
+    font-family: var(--font-khmer);
+    line-height: 1.7;
+  }
+
+/* Thin "stitched" divider, a nod to garment seams. */
+@utility stitch {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-accent) 0 10px,
+    transparent 10px 18px
+  );
+  height: 3px;
+}
+
+/* Vertical version of the stitched thread. */
+@utility stitch-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-accent) 0 10px,
+    transparent 10px 18px
+  );
+  width: 3px;
+}
+
+/* Faint woven-cloth texture (CSS only, no image). */
+@utility weave {
+  background-color: var(--color-secondary);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-primary) 6%, transparent) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--color-accent) 10%, transparent) 0 2px, transparent 2px 12px);
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility card-surface {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+@utility card-link {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 24px -16px color-mix(in oklab, var(--color-primary) 60%, transparent);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+@utility btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  &:hover {
+    background-color: var(--color-ink-soft);
+  }
+}
+
+@utility btn-accent {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  &:hover {
+    background-color: color-mix(in oklab, var(--color-accent) 85%, var(--color-foreground));
+  }
+}
+
+@utility btn-outline {
+  border: 1.5px solid currentColor;
+  &:hover {
+    background-color: color-mix(in oklab, currentColor 10%, transparent);
+  }
+}
